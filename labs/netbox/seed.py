@@ -12,7 +12,7 @@ from tenancy.models import Tenant
 from vpn.models import Tunnel
 
 
-def saved(model, **fields):
+def saved(model, /, **fields):
     obj = model(**fields)
     obj.full_clean()
     obj.save()
