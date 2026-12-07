@@ -1,0 +1,37 @@
+# Se combina con docker-compose.yml del checkout fijado de NetBox Docker.
+services:
+  netbox:
+    image: ghcr.io/netbox-community/netbox:v4.7.6-5.1.2
+    ports:
+      - "127.0.0.1:8000:8080"
+    healthcheck:
+      start_period: 240s
+    environment: &lab_environment
+      ALLOWED_HOSTS: "127.0.0.1 localhost"
+      LOGIN_REQUIRED: "true"
+      CORS_ORIGIN_ALLOW_ALL: "false"
+      CENSUS_REPORTING_ENABLED: "false"
+      RELEASE_CHECK_URL: ""
+      WEBHOOKS_ENABLED: "false"
+      SKIP_SUPERUSER: "true"
+      BANNER_TOP: "AIOPS · LABORATORIO · DATOS FICTICIOS"
+      GRANIAN_WORKERS: "1"
+      GRANIAN_BLOCKING_THREADS: "2"
+      DB_POOL: "false"
+      DB_PASSWORD: "${LAB_DB_PASSWORD:?Ejecuta bash lab.sh init}"
+      REDIS_PASSWORD: "${LAB_REDIS_PASSWORD:?Ejecuta bash lab.sh init}"
+      REDIS_CACHE_PASSWORD: "${LAB_REDIS_CACHE_PASSWORD:?Ejecuta bash lab.sh init}"
+      SECRET_KEY: "${LAB_SECRET_KEY:?Ejecuta bash lab.sh init}"
+      API_TOKEN_PEPPER_1: "${LAB_API_PEPPER:?Ejecuta bash lab.sh init}"
+  netbox-worker:
+    image: ghcr.io/netbox-community/netbox:v4.7.6-5.1.2
+    environment: *lab_environment
+  postgres:
+    environment:
+      POSTGRES_PASSWORD: "${LAB_DB_PASSWORD:?Ejecuta bash lab.sh init}"
+  redis:
+    environment:
+      REDIS_PASSWORD: "${LAB_REDIS_PASSWORD:?Ejecuta bash lab.sh init}"
+  redis-cache:
+    environment:
+      REDIS_PASSWORD: "${LAB_REDIS_CACHE_PASSWORD:?Ejecuta bash lab.sh init}"
