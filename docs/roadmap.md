@@ -3,7 +3,6 @@
 ## 1. Automatización Python y REST
 - Ejecuta labs.tickets. Añade 50 tickets ficticios, etiquetas esperadas y métricas de clasificación.
 - Estudia HTTP, JSON, códigos de estado, timeouts y reintentos. Crea una API mock local antes de integrar un LLM. Valida su salida y conserva revisión humana.
-- Reto: documentar el flujo en Jupyter o Deepnote.
 
 ## 2. Redes y observabilidad
 - Sigue [la práctica de redes](networking.md). Dibuja topología, practica subnetting y compara alertas por umbral. Distingue una medición de valor cero de la ausencia de una medición.
