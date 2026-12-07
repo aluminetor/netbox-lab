@@ -36,6 +36,10 @@ case "${1:-}" in
         https://github.com/netbox-community/netbox-docker.git "$upstream"
     fi
     check_upstream
+    # El contenedor usa un UID distinto. Solo se comparte la configuración
+    # pública y versionada del upstream; .runtime y lab.env siguen privados.
+    chmod a+rx -- "$upstream/configuration"
+    chmod a+r -- "$upstream"/configuration/*.py
     if [[ ! -s "$runtime/lab.env" ]]; then
       tmp="$(mktemp "$runtime/.lab.env.XXXXXX")"
       trap 'rm -f -- "$tmp"' EXIT
